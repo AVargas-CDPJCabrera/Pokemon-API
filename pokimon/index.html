@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokelab | Datos reales con PokeAPI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="intro-section" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow">API en vivo: pokeapi.co</p>
+          <h1 id="page-title">Pokelab conecta con internet y trae datos reales al instante.</h1>
+          <p class="intro-text">
+            Busca cualquier Pokemon por nombre o numero y compara sus tipos, habilidades,
+            medidas y estadisticas base usando informacion real de PokeAPI.
+          </p>
+
+          <form class="search-panel" id="searchForm">
+            <label for="pokemonSearch">Pokemon</label>
+            <div class="search-row">
+              <input
+                id="pokemonSearch"
+                name="pokemon"
+                type="search"
+                placeholder="pikachu, eevee, 25..."
+                autocomplete="off"
+              />
+              <button type="submit">Buscar</button>
+              <button class="secondary" id="randomButton" type="button">Aleatorio</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="feature-panel" aria-live="polite">
+          <div class="connection-line">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Preparando conexion...</span>
+          </div>
+
+          <div class="pokemon-profile" id="pokemonProfile">
+            <div class="skeleton-circle"></div>
+            <div class="skeleton-line wide"></div>
+            <div class="skeleton-line"></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="content-grid" aria-label="Datos de Pokemon">
+        <article class="data-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Explora</p>
+            <h2>Primeros Pokemon cargados desde la API</h2>
+          </div>
+          <div class="pokemon-grid" id="pokemonGrid"></div>
+        </article>
+
+        <article class="notes-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Reflexion</p>
+            <h2>Lo mas dificil</h2>
+          </div>
+          <p>
+            Lo mas dificil fue coordinar una interfaz clara con datos que llegan de internet
+            de forma asincrona. Tambien hubo que preparar estados de carga y error para que
+            la pagina no se quede vacia si la API tarda o falla.
+          </p>
+          <p>
+            La parte interesante fue transformar respuestas muy tecnicas de la API en datos
+            faciles de leer: nombres, tipos, habilidades y barras de estadisticas.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <template id="pokemonCardTemplate">
+      <button class="pokemon-card" type="button">
+        <img alt="" loading="lazy" />
+        <span class="pokemon-number"></span>
+        <strong></strong>
+        <span class="pokemon-types"></span>
+      </button>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
